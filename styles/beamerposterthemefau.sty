@@ -37,6 +37,7 @@
 \newdimen\fau@poster@WordMarkRightSkip
 \newdimen\fau@poster@FootLineSkip
 \newdimen\fau@poster@WorkMarkLeftShift
+\newdimen\fau@poster@TitleInfoSkip
 
 
 % ..............................................................................
@@ -173,6 +174,7 @@
 \setlength{\fau@poster@WordMarkRightWidth}{\factor\dimexpr250pt\relax}
 \setlength{\fau@poster@WordMarkRightSkip}{\factor\dimexpr15pt\relax}
 \setlength{\fau@poster@WorkMarkLeftShift}{\factor\dimexpr10.5pt\relax} % 0.222pt = 63.5/285.5
+\setlength{\fau@poster@TitleInfoSkip}{\factor\dimexpr20pt\relax}
 
 % ------------------------------------------------------------------------------
 \usepackage{styles/beamerfontthemefau}
@@ -251,32 +253,40 @@
 					   wd=\dimexpr\titlewidth,%
 					   ht=\dimexpr\fau@poster@TitleHeight-\fau@poster@WordMarkHeight]{}%
 \vbox to \dimexpr\fau@poster@TitleHeight-\fau@poster@WordMarkHeight{%
+\vskip\fau@poster@TitleInfoSkip
+%
+% authors
+%
+\hbox to \titlewidth {%
+\ifx\insertauthor\empty\else
+	{\usebeamerfont{frametitle}\parbox{\titlewidth}{\textbf{\insertauthor}}\hfill}%
+\fi
+}%
+%
+% affiliation
+%
+\hbox to \titlewidth {%
+\ifx\insertinstitute\empty\else
+	{\usebeamerfont{subtitle}\parbox{\titlewidth}{\insertinstitute}\hfill}%
+\fi
+}%
+\vskip\fau@poster@TitleInfoSkip
 %
 % Title
 %
 \hbox to \titlewidth {%
-{\usebeamerfont{title}%
+{\usebeamerfont{poster title}%
 \color{BaseDarkColor}\parbox{\titlewidth}{\inserttitle}\hfill}%
 }%
 %
-%
-%
-\hbox to \titlewidth {%
-%
 % subtitle
 %
+\hbox to \titlewidth {%
 \ifx\insertsubtitle\empty\else%
-	{\usebeamerfont{subtitle}\parbox{\titlewidth}{\insertsubtitle}\hfill}%
+	{\usebeamerfont{poster subtitle}\parbox{\titlewidth}{\insertsubtitle}\hfill}%
 \fi%
 }%
-\hbox to \titlewidth {%
-%
-% authors
-%
-\ifx\insertauthor\empty\else
-	{\usebeamerfont{subtitle}\parbox{\titlewidth}{\textbf{\insertauthor}}\hfill}%
-\fi
-}%
+
 \vfill%
 }%
 \end{beamercolorbox}%
