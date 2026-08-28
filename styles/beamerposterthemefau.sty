@@ -259,7 +259,8 @@
 %
 \hbox to \titlewidth {%
 \ifx\insertauthor\empty\else
-	{\usebeamerfont{frametitle}\parbox{\titlewidth}{\textbf{\insertauthor}}\hfill}%
+	{\usebeamerfont{frametitle}%
+	\color{FAUBlue}\parbox{\titlewidth}{\textbf{\insertauthor}}\hfill}%
 \fi
 }%
 %
@@ -267,7 +268,8 @@
 %
 \hbox to \titlewidth {%
 \ifx\insertinstitute\empty\else
-	{\usebeamerfont{subtitle}\parbox{\titlewidth}{\insertinstitute}\hfill}%
+	{\usebeamerfont{subtitle}%
+	\color{FAUBlue}\parbox{\titlewidth}{\insertinstitute}\hfill}%
 \fi
 }%
 \vskip\fau@poster@TitleInfoSkip
@@ -276,14 +278,15 @@
 %
 \hbox to \titlewidth {%
 {\usebeamerfont{poster title}%
-\color{BaseDarkColor}\parbox{\titlewidth}{\inserttitle}\hfill}%
+\color{FAUBlue}\parbox{\titlewidth}{\inserttitle}\hfill}%
 }%
 %
 % subtitle
 %
 \hbox to \titlewidth {%
 \ifx\insertsubtitle\empty\else%
-	{\usebeamerfont{poster subtitle}\parbox{\titlewidth}{\insertsubtitle}\hfill}%
+	{\usebeamerfont{poster subtitle}%
+	\color{FAUBlue}\parbox{\titlewidth}{\insertsubtitle}\hfill}%
 \fi%
 }%
 
