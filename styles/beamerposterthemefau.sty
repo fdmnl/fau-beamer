@@ -38,6 +38,10 @@
 \newdimen\fau@poster@FootLineSkip
 \newdimen\fau@poster@WorkMarkLeftShift
 \newdimen\fau@poster@TitleInfoSkip
+\newdimen\fau@poster@WordMarkHeightOrigin
+\newdimen\fau@poster@WorkMarkMarginTop
+\newdimen\fau@poster@WorkMarkMarginLeft
+\newdimen\fau@poster@ExtraLogoMargin
 
 
 % ..............................................................................
@@ -156,25 +160,40 @@
   \PackageError{beamerposterthemefau}{Option 'size' must be one of 'a0', 'a1', 'a2', 'a3', or 'a4'.}{}
 \fi
 
+% Using DIN A1 paper as a reference, the original height of the word mark in the eps file is 185pt, which needs to be scaled to 97pt for DIN A1 paper:
+% 97 pt = s * f * 185pt = s * 2.34 * 185pt
+% gives s = 97/(2.34*185) = 0.224
+\def\WordMarkScale{0.224}
+
 % ..............................................................................
 % Dimensions for page layout
 % ------------------------------------------------------------------------------
+\setlength{\fau@poster@WorkMarkMarginTop}{50pt}
+\setlength{\fau@poster@WorkMarkMarginLeft}{48pt}
+
 \setlength{\fau@poster@SideBarWidthLeft}{\factor\dimexpr30.6pt\relax}
 \setlength{\fau@poster@SideBarWidthRight}{\factor\dimexpr 15pt\relax}
-\setlength{\fau@poster@HeaderHeight}{\factor\dimexpr10pt\relax}
+\setlength{\fau@poster@HeaderHeight}{\WordMarkScale\fau@poster@WorkMarkMarginTop}
+\setlength{\fau@poster@HeaderHeight}{\factor\fau@poster@HeaderHeight}
+\setlength{\fau@poster@HeaderHeight}{\dimexpr50pt\relax - \fau@poster@HeaderHeight}
 \setlength{\fau@poster@HeaderTitleHeight}{\factor\dimexpr11.3pt\relax}
 \setlength{\fau@poster@TitleHeight}{\factor\dimexpr200.0pt\relax}
 
 \setlength{\fau@poster@FootHeight}{\factor\dimexpr25.5pt\relax}
 \setlength{\fau@poster@FootLineSkip}{.5\fau@poster@FootHeight}
 
-\setlength{\fau@poster@WordMarkHeight}{\factor\dimexpr63.5pt\relax} % target for DIN A1: 100mm
+\setlength{\fau@poster@WordMarkHeightOrigin}{\dimexpr283.5pt\relax} % original height of the eps file containing the word mark.
+\setlength{\fau@poster@WordMarkHeight}{\WordMarkScale\fau@poster@WordMarkHeightOrigin} % scaled down to correct size (assuming DIN A1 paper size).
+\setlength{\fau@poster@WordMarkHeight}{\factor\fau@poster@WordMarkHeight} % scaled to current paper size.
 \setlength{\fau@poster@WordMarkWidth}{\factor\dimexpr260.0pt\relax}
 \setlength{\fau@poster@WordMarkRightHeight}{\factor\dimexpr60pt\relax}
 \setlength{\fau@poster@WordMarkRightWidth}{\factor\dimexpr250pt\relax}
 \setlength{\fau@poster@WordMarkRightSkip}{\factor\dimexpr15pt\relax}
-\setlength{\fau@poster@WorkMarkLeftShift}{\factor\dimexpr10.5pt\relax} % 0.222pt = 63.5/285.5
+\setlength{\fau@poster@WorkMarkLeftShift}{\WordMarkScale\fau@poster@WorkMarkMarginLeft}
+\setlength{\fau@poster@WorkMarkLeftShift}{\factor\fau@poster@WorkMarkLeftShift}
 \setlength{\fau@poster@TitleInfoSkip}{\factor\dimexpr20pt\relax}
+\setlength{\fau@poster@ExtraLogoMargin}{\WordMarkScale\fau@poster@WorkMarkMarginTop}
+\setlength{\fau@poster@ExtraLogoMargin}{\factor\fau@poster@ExtraLogoMargin}
 
 % ------------------------------------------------------------------------------
 \usepackage{styles/beamerfontthemefau}
@@ -220,8 +239,8 @@
 					   ht=\fau@poster@WordMarkHeight]{}%
 \hspace*{-\fau@poster@WorkMarkLeftShift}%
 \vbox to\fau@poster@WordMarkHeight{%
-\includegraphicsdefault[%width=\fau@poster@WordMarkWidth,%
-			 			height=\fau@poster@WordMarkHeight,% height is sufficient with keepaspectratio
+\includegraphicsdefault[width=.5\titlewidth,%
+			 			height=\fau@poster@WordMarkHeight,
 			 			keepaspectratio]{\WordMark}\vfill}%
 \end{beamercolorbox}%
 %
@@ -231,16 +250,16 @@
 					   wd=.5\titlewidth, 
 					   ht=\fau@poster@WordMarkHeight]{}%
 \vbox to\fau@poster@WordMarkHeight{%
-\vskip \fau@poster@WordMarkRightSkip%
 %
 % Extra Logo
 %
 \iffau@poster@InsertExtraLogo%
-\vskip \fau@poster@WordMarkRightSkip%
+\vskip \fau@poster@ExtraLogoMargin
 \hbox to\dimexpr.5\titlewidth-\fau@poster@SideBarWidthRight{%
-\includegraphicsdefault[width=\fau@poster@WordMarkRightWidth,%
-			 			height=\dimexpr\fau@poster@WordMarkHeight-\fau@poster@WordMarkRightHeight-2\fau@poster@WordMarkRightSkip,%
-			 			keepaspectratio]{\ExtraLogo}\hfill}%
+\hfill%
+\includegraphicsdefault[width=.4\titlewidth,%
+			 			height=.8\fau@poster@WordMarkHeight,%
+			 			keepaspectratio]{\ExtraLogo}}%
 \fi%
 \vfill}%
 \end{beamercolorbox}%
