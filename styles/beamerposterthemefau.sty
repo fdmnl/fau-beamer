@@ -36,6 +36,7 @@
 \newdimen\fau@poster@WordMarkRightWidth
 \newdimen\fau@poster@WordMarkRightSkip
 \newdimen\fau@poster@FootLineSkip
+\newdimen\fau@poster@WorkMarkLeftShift
 
 
 % ..............................................................................
@@ -159,7 +160,7 @@
 % ------------------------------------------------------------------------------
 \setlength{\fau@poster@SideBarWidthLeft}{\factor\dimexpr30.6pt\relax}
 \setlength{\fau@poster@SideBarWidthRight}{\factor\dimexpr 15pt\relax}
-\setlength{\fau@poster@HeaderHeight}{\factor\dimexpr20pt\relax}
+\setlength{\fau@poster@HeaderHeight}{\factor\dimexpr10pt\relax}
 \setlength{\fau@poster@HeaderTitleHeight}{\factor\dimexpr11.3pt\relax}
 \setlength{\fau@poster@TitleHeight}{\factor\dimexpr200.0pt\relax}
 
@@ -171,6 +172,7 @@
 \setlength{\fau@poster@WordMarkRightHeight}{\factor\dimexpr60pt\relax}
 \setlength{\fau@poster@WordMarkRightWidth}{\factor\dimexpr250pt\relax}
 \setlength{\fau@poster@WordMarkRightSkip}{\factor\dimexpr15pt\relax}
+\setlength{\fau@poster@WorkMarkLeftShift}{\factor\dimexpr10.5pt\relax} % 0.222pt = 63.5/285.5
 
 % ------------------------------------------------------------------------------
 \usepackage{styles/beamerfontthemefau}
@@ -214,6 +216,7 @@
 \begin{beamercolorbox}[dp=0pt, sep=0pt,
 					   wd=.5\titlewidth, 
 					   ht=\fau@poster@WordMarkHeight]{}%
+\hspace*{-\fau@poster@WorkMarkLeftShift}%
 \vbox to\fau@poster@WordMarkHeight{%
 \includegraphicsdefault[%width=\fau@poster@WordMarkWidth,%
 			 			height=\fau@poster@WordMarkHeight,% height is sufficient with keepaspectratio
