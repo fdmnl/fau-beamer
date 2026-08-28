@@ -19,6 +19,8 @@
 \newif\iffau@isnat\fau@isnatfalse
 \newif\iffau@istech\fau@istechfalse
 \newif\iffau@poster@InsertExtraLogo\fau@poster@InsertExtraLogofalse
+\newif\iffau@showcolorbar\fau@showcolorbarfalse
+
 \newcounter{fau@dina}
 \setcounter{fau@dina}{0}
 
@@ -130,6 +132,14 @@
 % ------------------------------------------------------------------------------
 
 % ..............................................................................
+% Side bar right.
+% ------------------------------------------------------------------------------
+\DeclareOptionBeamer{showcolorbar}{%
+  \fau@showcolorbartrue
+}
+% ------------------------------------------------------------------------------
+
+% ..............................................................................
 % Process options.
 % ------------------------------------------------------------------------------
 %\ExecuteOptionsBeamer{url=www.fau.de}
@@ -212,9 +222,11 @@
 					   ht=\fau@poster@HeaderHeight, dp=0ex,sep=0pt]{}%
 \end{beamercolorbox}%
 %
-\begin{beamercolorbox}[wd=\dimexpr\fau@poster@SideBarWidthRight,
-					   ht=\fau@poster@HeaderHeight, dp=0ex,sep=0pt]{sidebar title}%
-\end{beamercolorbox}%
+\iffau@showcolorbar
+	\begin{beamercolorbox}[wd=\dimexpr\fau@poster@SideBarWidthRight,
+						ht=\fau@poster@HeaderHeight, dp=0ex,sep=0pt]{sidebar title}%
+	\end{beamercolorbox}%
+\fi
 }%
 }%
 
@@ -326,13 +338,14 @@
 \setbeamersize{sidebar width right=\fau@poster@SideBarWidthRight}
 %
 \setbeamertemplate{sidebar right}{%
-\begin{beamercolorbox}[dp=0pt,sep=0pt,%
-					   wd=\fau@poster@SideBarWidthRight,%
-					   ht=\dimexpr\paperheight-\fau@poster@FootHeight-\fau@poster@HeaderHeight]{sidebar title}%
-%
-\end{beamercolorbox}%
+	\iffau@showcolorbar % show color bar
+	\begin{beamercolorbox}[dp=0pt,sep=0pt,%
+						wd=\fau@poster@SideBarWidthRight,%
+						ht=\dimexpr\paperheight-\fau@poster@FootHeight-\fau@poster@HeaderHeight]{sidebar title}%
+	%
+	\end{beamercolorbox}%
+	\fi
 }%
-
 \setbeamertemplate{sidebar left}{}%
 
 % ..............................................................................
@@ -366,10 +379,12 @@
 \normalsize\textbf{Contact:} \fau@signature%
 \end{beamercolorbox}%
 \hfil%
-\begin{beamercolorbox}[dp=0pt, sep = 0pt,
-					   wd=\fau@poster@SideBarWidthRight,%
-  					   ht=\dimexpr\fau@poster@FootHeight]{sidebar title}%
-\end{beamercolorbox}%
+\iffau@showcolorbar
+	\begin{beamercolorbox}[dp=0pt, sep = 0pt,
+						wd=\fau@poster@SideBarWidthRight,%
+						ht=\dimexpr\fau@poster@FootHeight]{sidebar title}%
+	\end{beamercolorbox}%
+\fi
 }%
 \end{beamercolorbox}%
 }%
